@@ -1,0 +1,2 @@
+# Geekmagic Stub
+This project will generate a bin file that can be uploaded to an ESP8266 via geekmagics web OTA mechanism. This allows the remote renderer firmware to be updated over the air without the need to install it via a CH340 USB-to-serial adapter.
