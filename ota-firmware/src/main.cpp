@@ -94,7 +94,10 @@ void display_wifi_status(const char *ipaddr)
   tft.setTextSize(0.5);
   tft.setCursor(0, 0);
   tft.println("IP Address:");
+
+  tft.setTextColor(TFT_GREEN, TFT_BLACK);
   tft.println(ipaddr);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
 }
 
 void loop()

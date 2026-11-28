@@ -13,9 +13,7 @@ touch build.log
 cd ./ota-firmware
 echo "Building OTA support firmware..."
 pio run &> build.log
-dd if=./.pio/build/esp12e/firmware.bin of=lstage.bin bs=4096 skip=1 >/dev/null 2>&1
-cat header.bin lstage.bin > ../SDP_upload_me.bin 
-rm lstage.bin
+cp ./.pio/build/esp12e/firmware.bin ../SDP_upload_me.bin
 cd ../
 
 echo ""

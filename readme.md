@@ -9,7 +9,7 @@ Instructions are sent over a websocket connection to the display and state chang
 ---
 
 ## Installation
-Right now you can just build it via [PlatformIO](https://platformio.org/install/ide?install=vscode) and send it over the ESP12F via a [CH343 board](https://www.waveshare.com/wiki/CH343_USB_UART_Board). You can get these for pretty cheap on Aliexpress. I'll work on an easier way to upload the firmware in the future
+You can upload the firmware to the ESP12F using two methods. You can either use a CH343 board or use the OTA method described in the [quick install guide.](./docs/quick-install.md)
 
 ## Usage
 ```tsx
