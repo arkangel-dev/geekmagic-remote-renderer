@@ -284,7 +284,7 @@ function TitleBar(props: { current: CurrentWeather | undefined }) {
 			<FrameAnimation
 				src={"./example_assets/zombie_frames"}
 				height={80}
-				width={80}
+				width={70}
 			/>
 			<Box tb="flex flex-col items-center">
 				<TtfText fontPath="example_assets/raw_fonts/Orienta.ttf" fontSize={50}>

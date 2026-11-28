@@ -107,7 +107,7 @@ export function usePinLongPress(
 ) {
 	const longPressTimeout = useRef<NodeJS.Timeout | null>(null);
 	return usePinBinaryState((state) => {
-		const pressed = !state;
+		const pressed = state;
 		if (pressed) {
 			longPressTimeout.current = setTimeout(() => {
 				callback();
@@ -131,8 +131,9 @@ export function useButton(options: UseButtonCallbackProps) {
 	const freshLongPressRelease = useRef(false);
 	if (options.onPress) {
 		usePinBinaryState((state) => {
+			console.log("Pin state changed:", state);
 			if (!freshLongPressRelease.current) {
-				if (state) {
+				if (!state) {
 					options.onPress?.();
 				} else {
 					options.onRelease?.();
