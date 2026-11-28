@@ -1,4 +1,4 @@
-import CreateRenderer from "@gmrr/react/create-renderer.js";
+import CreateRenderer from "geekmagic-remote-renderer/react/create-renderer.js";
 import {
 	Box,
 	Column,
@@ -6,8 +6,8 @@ import {
 	Row,
 	Text,
 	TtfText,
-} from "@gmrr/react/elements.js";
-import { useButton, useIsAssetLoading } from "@gmrr/react/hooks.js";
+} from "geekmagic-remote-renderer/react/elements.js";
+import { useButton, useIsAssetLoading } from "geekmagic-remote-renderer/react/hooks.js";
 import { config } from "dotenv";
 import { useEffect, useState } from "react";
 

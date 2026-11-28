@@ -1,11 +1,11 @@
 import type {
 	GeekMagicRenderer,
 	FontBlitSetting,
-} from "@gmrr/websocket/index.js";
+} from "geekmagic-remote-renderer/websocket/index.js";
 import Convert, {
 	type ConvertResult,
-} from "@gmrr/websocket/font-converter/index.js";
-import { config as fontConverterConfig } from "@gmrr/websocket/font-converter/default-config.js";
+} from "geekmagic-remote-renderer/websocket/font-converter/index.js";
+import { config as fontConverterConfig } from "geekmagic-remote-renderer/websocket/font-converter/default-config.js";
 import { MaxTotalAssetSize } from "./consts.js";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

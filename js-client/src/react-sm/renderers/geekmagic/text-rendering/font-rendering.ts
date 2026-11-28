@@ -1,4 +1,4 @@
-import { TextPositionDatum } from "@gmrr/websocket/consts.js";
+import { TextPositionDatum } from "geekmagic-remote-renderer/websocket/consts.js";
 import {
 	calculateTextBlitSize,
 	calculateTextSize,

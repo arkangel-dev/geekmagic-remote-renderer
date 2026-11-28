@@ -1,5 +1,5 @@
-import type { HostNode, HostChild } from "@gmrr/react/node-interfaces.js";
-import type { Styles } from "@gmrr/react/styles.js";
+import type { HostNode, HostChild } from "geekmagic-remote-renderer/react/node-interfaces.js";
+import type { Styles } from "geekmagic-remote-renderer/react/styles.js";
 import type { Layout } from "./index.js";
 import { env } from "process";
 

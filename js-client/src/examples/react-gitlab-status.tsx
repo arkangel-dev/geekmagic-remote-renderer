@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import CreateRenderer from "@gmrr/react/create-renderer.js";
-import { Box, Column, DitherBox, Text } from "@gmrr/react/elements.js";
-import { cn } from "@gmrr/react/tailbreeze.js";
+import CreateRenderer from "geekmagic-remote-renderer/react/create-renderer.js";
+import { Box, Column, DitherBox, Text } from "geekmagic-remote-renderer/react/elements.js";
+import { cn } from "geekmagic-remote-renderer/react/tailbreeze.js";
 import { config } from "dotenv";
 
 function ReactCustomFontExample() {

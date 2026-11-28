@@ -24,13 +24,13 @@ import {
 	ResizeImage,
 	DownscaleBitdepth,
 	ConvertToRGB565,
-} from "@gmrr/websocket/image-editing/index.js";
+} from "geekmagic-remote-renderer/websocket/image-editing/index.js";
 import crypto from "node:crypto";
 import type { Image } from "@napi-rs/canvas";
 import {
 	BuildAnimation,
 	SerializeAnimation,
-} from "@gmrr/websocket/animation-builder/index.js";
+} from "geekmagic-remote-renderer/websocket/animation-builder/index.js";
 
 const ASSET_CACHE_DIR = ".asset_cache";
 const DEFAULT_COLOR_DEPTH = 8;

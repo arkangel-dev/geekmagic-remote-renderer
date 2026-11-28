@@ -1,5 +1,5 @@
-import CreateRenderer from "@gmrr/react/create-renderer.js";
-import { Box, Text, TtfText } from "@gmrr/react/elements.js";
+import CreateRenderer from "geekmagic-remote-renderer/react/create-renderer.js";
+import { Box, Text, TtfText } from "geekmagic-remote-renderer/react/elements.js";
 import { config } from "dotenv";
 import { useEffect, useState } from "react";
 

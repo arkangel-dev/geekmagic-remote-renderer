@@ -3,16 +3,16 @@ import type {
 	HostChild,
 	HostNode,
 	HostRoot,
-} from "@gmrr/react/node-interfaces.js";
-import type { GeekMagicRenderer } from "@gmrr/websocket/index.js";
-import { TextPositionDatum } from "@gmrr/websocket/consts.js";
+} from "geekmagic-remote-renderer/react/node-interfaces.js";
+import type { GeekMagicRenderer } from "geekmagic-remote-renderer/websocket/index.js";
+import { TextPositionDatum } from "geekmagic-remote-renderer/websocket/consts.js";
 import {
 	calculateTextSize,
 	calculateWrappedTextSize,
 	wrapTextLines,
-} from "@gmrr/react/renderers/geekmagic/font-size-calculations.js";
-import type { Styles } from "@gmrr/react/styles.js";
-import { markDirty } from "@gmrr/react/reconciler/reconciler-callbacks.js";
+} from "geekmagic-remote-renderer/react/renderers/geekmagic/font-size-calculations.js";
+import type { Styles } from "geekmagic-remote-renderer/react/styles.js";
+import { markDirty } from "geekmagic-remote-renderer/react/reconciler/reconciler-callbacks.js";
 import {
 	GetParentAbsoluteLayout,
 	CalculateAbsoluteLayout,

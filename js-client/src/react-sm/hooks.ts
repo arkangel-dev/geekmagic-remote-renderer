@@ -2,8 +2,8 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { geekMagicContext } from "./create-renderer.js";
 import { exec } from "node:child_process";
 import type { Readable } from "node:stream";
-import type { GeekMagicRenderer } from "@gmrr/websocket";
-import type { FontImportSettings } from "@gmrr/websocket/font-manager.js";
+import type { GeekMagicRenderer } from "geekmagic-remote-renderer/websocket";
+import type { FontImportSettings } from "geekmagic-remote-renderer/websocket/font-manager.js";
 
 export interface UseUploadAssetResult {
 	uploaded: boolean;

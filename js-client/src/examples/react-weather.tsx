@@ -1,12 +1,12 @@
-import CreateRenderer from "@gmrr/react/create-renderer.js";
+import CreateRenderer from "geekmagic-remote-renderer/react/create-renderer.js";
 import {
 	Box,
 	ImageBox,
 	TtfText,
 	Text,
 	FrameAnimation,
-} from "@gmrr/react/elements.js";
-import { cn } from "@gmrr/react/tailbreeze.js";
+} from "geekmagic-remote-renderer/react/elements.js";
+import { cn } from "geekmagic-remote-renderer/react/tailbreeze.js";
 import { config } from "dotenv";
 import { useEffect, useState } from "react";
 

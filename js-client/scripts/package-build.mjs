@@ -15,7 +15,7 @@ try {
 		["gm-renderer", "websocket"],
 		["react-sm", "react"],
 	]) {
-		const output = new URL(`../packages/${destination}/dist/`, import.meta.url);
+		const output = new URL(`../packages/geekmagic-remote-renderer/dist/${destination}/`, import.meta.url);
 		await rm(output, { recursive: true, force: true });
 		await cp(new URL(`${source}/`, build), output, { recursive: true });
 	}

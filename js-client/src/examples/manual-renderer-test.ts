@@ -1,4 +1,4 @@
-import { GeekMagicRenderer } from "@gmrr/websocket/index.js";
+import { GeekMagicRenderer } from "geekmagic-remote-renderer/websocket/index.js";
 import { config } from "dotenv";
 
 async function main() {
