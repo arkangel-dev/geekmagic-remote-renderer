@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Node as YogaNode } from "yoga-layout";
 import type { Styles } from "./styles.js";
-import type { AvailableQuantizerNames } from "@geekmagic-websocket/animation-builder/index.js";
+import type { AvailableQuantizerNames } from "@gmrr/websocket/animation-builder/index.js";
 
 export type AllowedStyleValue = string | number;
 export type AllowedStyleProperty =

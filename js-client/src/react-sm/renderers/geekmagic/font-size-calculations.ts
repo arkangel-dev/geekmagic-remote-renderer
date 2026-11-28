@@ -1,8 +1,8 @@
 import {
 	asyncLocalStorage,
 	GetRenderer,
-} from "@geekmagic-react/create-renderer.js";
-import { TextPositionDatum } from "../../../gm-renderer/consts.js";
+} from "@gmrr/react/create-renderer.js";
+import { TextPositionDatum } from "@gmrr/websocket/consts.js";
 
 export interface TextSize {
 	width: number;

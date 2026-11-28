@@ -11,3 +11,4 @@ __pycache__
 .env
 SDP_upload_me.bin
 build.log
+*.ignore-me*

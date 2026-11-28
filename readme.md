@@ -12,9 +12,21 @@ Instructions are sent over a websocket connection to the display and state chang
 You can upload the firmware to the ESP12F using two methods. You can either use a CH343 board or use the OTA method described in the [quick install guide.](./docs/quick-install.md)
 
 ## Usage
+The JavaScript packages are Node.js ES modules. Install React and the React renderer:
+
+```sh
+npm install @gmrr/react dotenv
+```
+
+For the lower-level WebSocket API, install `@gmrr/websocket`
+and import `GeekMagicRenderer` from that package. The React package installs it
+as a dependency.
+
+For TypeScript, use Node's module resolution (for example, `module: "nodenext"`)
+and enable Node types in `tsconfig.json` (`types: ["node"]`).
+
 ```tsx
-import CreateRenderer from "@geekmagic-react/create-renderer.js";
-import { Box, Text, TtfText } from "@geekmagic-react/elements.js";
+import CreateRenderer, { Box, Text, TtfText } from "@gmrr/react";
 import { config } from "dotenv";
 import { useEffect, useState } from "react";
 

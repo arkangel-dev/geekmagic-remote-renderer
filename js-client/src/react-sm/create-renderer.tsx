@@ -7,7 +7,7 @@ import React, {
 	useState,
 } from "react";
 import { createRoot } from "./reconciler/renderer.js";
-import { GeekMagicRenderer } from "../gm-renderer/index.js";
+import { GeekMagicRenderer } from "@gmrr/websocket";
 import { PrintTree } from "./renderers/console-out/index.js";
 import Yoga from "yoga-layout";
 import type { HostRoot } from "./node-interfaces.js";
@@ -17,7 +17,7 @@ import { Box } from "./elements.js";
 import {
 	LoadFontsAsync,
 	type FontImportSettings,
-} from "@geekmagic-websocket/font-manager.js";
+} from "@gmrr/websocket/font-manager.js";
 
 interface AsyncLocalStorageType {
 	renderer: GeekMagicRenderer;

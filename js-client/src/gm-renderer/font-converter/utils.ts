@@ -1,11 +1,12 @@
 import { RenderGlyph } from "./render-glyph.js";
+import type { Font } from "opentype.js";
 
 /**
  * Same rule as Processing
  * ascent from 'd', descent from 'p', else font metrics.
  */
 export function ComputeAscentDescent(
-	font: opentype.Font,
+	font: Font,
 	size: number,
 ): { ascent: number; descent: number } {
 	const scale = size / font.unitsPerEm;

@@ -1,6 +1,6 @@
-import CreateRenderer from "@geekmagic-react/create-renderer.js";
-import { Box, VlwText } from "@geekmagic-react/elements.js";
-import { LoadFontsAsync } from "@geekmagic-websocket/font-manager.js";
+import CreateRenderer from "@gmrr/react/create-renderer.js";
+import { Box, VlwText } from "@gmrr/react/elements.js";
+import { LoadFontsAsync } from "@gmrr/websocket/font-manager.js";
 import { config } from "dotenv";
 import { useEffect, useMemo, useState } from "react";
 

@@ -3,3 +3,5 @@ node_modules
 .env
 .test_exported_frames
 .asset_cache
+.package-build
+packages/*/dist

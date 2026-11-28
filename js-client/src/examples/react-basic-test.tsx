@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Box, Row, Text } from "@geekmagic-react/elements.js";
-import { cn } from "@geekmagic-react/tailbreeze.js";
-import CreateRenderer from "@geekmagic-react/create-renderer.js";
+import { Box, Row, Text } from "@gmrr/react/elements.js";
+import { cn } from "@gmrr/react/tailbreeze.js";
+import CreateRenderer from "@gmrr/react/create-renderer.js";
 import { config } from "dotenv";
 
 const containerColor = "#d93838";

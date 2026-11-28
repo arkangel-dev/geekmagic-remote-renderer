@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"rootDir": "./src",
+		"outDir": "./.package-build",
+		"sourceMap": false,
+		"declarationMap": false,
+		"noEmitOnError": true
+	},
+	"include": ["src/gm-renderer/**/*", "src/react-sm/**/*"],
+	"exclude": ["src/examples"]
+}

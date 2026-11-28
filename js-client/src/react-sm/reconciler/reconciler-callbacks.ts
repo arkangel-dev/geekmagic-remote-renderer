@@ -12,8 +12,8 @@ import type {
 } from "../node-interfaces.js";
 import applyStyles from "../styles.js";
 import type { Styles } from "../styles.js";
-import { TextPositionDatum } from "@geekmagic-websocket/consts.js";
-import { GetRenderer } from "@geekmagic-react/create-renderer.js";
+import { TextPositionDatum } from "@gmrr/websocket/consts.js";
+import { GetRenderer } from "@gmrr/react/create-renderer.js";
 
 /**
  * ImageBox dimensions come strictly from the width/height props and

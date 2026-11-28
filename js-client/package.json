@@ -3,8 +3,10 @@
 	"version": "1.0.0",
 	"description": "",
 	"main": "index.js",
+	"private": true,
 	"type": "module",
 	"scripts": {
+		"build": "node scripts/package-build.mjs",
 		"example:manual": "pnpx tsx watch src/examples/manual-renderer-test.ts",
 		"example:react": "pnpx tsx watch src/examples/react-basic-test.tsx",
 		"example:react:customfont": "pnpx tsx watch src/examples/react-custom-font.tsx",

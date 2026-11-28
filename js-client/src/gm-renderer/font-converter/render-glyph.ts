@@ -1,12 +1,13 @@
 import type { VlwGlyph } from "./font-converter-interfaces.js";
 import { createCanvas, Path2D } from "@napi-rs/canvas";
+import type { Font } from "opentype.js";
 
 /**
  * Rasterize one glyph;
  * returns null if the font has no glyph for this code point.
  */
 export function RenderGlyph(
-    font: opentype.Font,
+    font: Font,
     codepoint: number,
     size: number,
 ): VlwGlyph | null {

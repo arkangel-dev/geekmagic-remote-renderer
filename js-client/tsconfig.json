@@ -41,8 +41,10 @@
 		"moduleDetection": "force",
 		"skipLibCheck": true,
 		"paths": {
-			"@geekmagic-react/*": ["./src/react-sm/*"],
-			"@geekmagic-websocket/*": ["./src/gm-renderer/*"]
+			"@gmrr/react": ["./src/react-sm/index.ts"],
+			"@gmrr/react/*": ["./src/react-sm/*"],
+			"@gmrr/websocket": ["./src/gm-renderer/index.ts"],
+			"@gmrr/websocket/*": ["./src/gm-renderer/*"]
 		}
 	}
 }

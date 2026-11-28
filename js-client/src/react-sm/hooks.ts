@@ -2,6 +2,8 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { geekMagicContext } from "./create-renderer.js";
 import { exec } from "node:child_process";
 import type { Readable } from "node:stream";
+import type { GeekMagicRenderer } from "@gmrr/websocket";
+import type { FontImportSettings } from "@gmrr/websocket/font-manager.js";
 
 export interface UseUploadAssetResult {
 	uploaded: boolean;
@@ -54,7 +56,7 @@ export function useGeekMagicContext() {
 	return context;
 }
 
-export function useRenderer() {
+export function useRenderer(): GeekMagicRenderer {
 	const context = useContext(geekMagicContext);
 	if (!context)
 		throw new Error(
@@ -72,7 +74,7 @@ export function useIsAssetLoading() {
 	return context.isAssetLoading;
 }
 
-export function useRequestFont() {
+export function useRequestFont(): (settings: FontImportSettings) => Promise<void> {
 	const context = useContext(geekMagicContext);
 	if (!context)
 		throw new Error(

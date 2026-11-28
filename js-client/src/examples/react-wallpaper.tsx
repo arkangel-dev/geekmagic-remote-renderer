@@ -1,5 +1,5 @@
-import CreateRenderer from "@geekmagic-react/create-renderer.js";
-import { Box } from "@geekmagic-react/elements.js";
+import CreateRenderer from "@gmrr/react/create-renderer.js";
+import { Box } from "@gmrr/react/elements.js";
 import { config } from "dotenv";
 import { useEffect, useMemo, useState } from "react";
 
