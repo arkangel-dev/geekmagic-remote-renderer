@@ -8,3 +8,6 @@ __pycache__
 *.vlw
 *.blit.json
 .vscode
+.env
+SDP_upload_me.bin
+build.log
