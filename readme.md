@@ -6,7 +6,6 @@ This is a custom firmware for the GeekMagic Display (ESP12F model) that lets you
 
 Instructions are sent over a websocket connection to the display and state changes are diffed so that parts of the screen are updated only if its layout or state change. So less flickering and faster updates. You can also hook up external inputs such as push buttons or capacitive touch sensors and use those within your components!
 
----
 
 ## Installation
 You can upload the firmware to the ESP12F using two methods. You can either use a CH343 board or use the OTA method described in the [quick install guide.](./docs/quick-install.md)
@@ -20,27 +19,19 @@ npm install geekmagic-remote-renderer react dotenv
 npm install -D @types/react
 ```
 
-For the lower-level WebSocket API, import `GeekMagicRenderer` from
-`geekmagic-remote-renderer/websocket`. The React renderer is available from
-`geekmagic-remote-renderer/react` and requires React 19.2.x as a peer dependency.
-
-React is a peer dependency; install it and `@types/react` directly in your
-project, including when using pnpm. For TypeScript, use Node's module
-resolution (for example, `module: "nodenext"`), enable Node types
-(`types: ["node"]`), and set `jsx: "react-jsx"` in `tsconfig.json`. Put JSX in
-`.tsx` files.
-
 ```tsx
 import CreateRenderer, { Box, Text, TtfText } from "geekmagic-remote-renderer/react";
-import { config } from "dotenv";
 import { useEffect, useState } from "react";
 
 function App() {
    const [seconds, setSeconds] = useState(0);
+
    useEffect(() => {
-      const interval = setInterval(() => {
-         setSeconds((prev) => prev + 1);
-      }, 1000);
+      const interval = setInterval(
+         () => setSeconds((prev) => prev + 1), 
+         1000
+      );
+      
       return () => clearInterval(interval);
    }, []);
 
@@ -57,10 +48,8 @@ function App() {
    );
 }
 
-config();
-
 const [_, render] = await CreateRenderer({
-   host: process.env.DISPLAY_ADDRESS as string,
+   host: "192.168.100.245"
    port: 81,
 });
 
@@ -69,7 +58,7 @@ render(<App />);
 ![](./.readme-assets/example-result.png)
 
 ## Websocket Protocol (GMRRP)
-GMRRP stands for `Geekmagic Remote Render Protocol`. It's not the best design but it gets the job done. Each rendering instruction packet can store 65535 operations. Each operation can have 255 parameters and each parameter can have a max value size of 65535 bytes.
+GMRRP stands for `Geekmagic Remote Render Protocol`. Its a simple TLV (Type-Length-Value) protocol. Each rendering instruction packet can store 65535 operations. Each operation can have 255 parameters and each parameter can have a max value size of 65535 bytes.
 
 ### Packet format
 This is the first level of the packet. It just has a header, and operation count. Followed by a series of the Operation Structure
