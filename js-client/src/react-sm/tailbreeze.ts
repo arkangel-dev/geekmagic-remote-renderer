@@ -84,7 +84,8 @@ export function ConvertToTailbreeze(style: Styles, ...tags: string[]): Styles {
 					style.borderColor = value;
 					break;
 
-				case "border-color":
+				case "border-w":
+					style.borderWidth = Number.parseFloat(value);
 					break;
 
 				case "text":
@@ -119,6 +120,14 @@ export function ConvertToTailbreeze(style: Styles, ...tags: string[]): Styles {
 					style.paddingTop = Number.parseFloat(value);
 					break;
 
+				case "pr":
+					style.paddingRight = Number.parseFloat(value);
+					break;
+
+				case "pb":
+					style.paddingBottom = Number.parseFloat(value);
+					break;
+
 				case "py":
 					style.paddingY = Number.parseFloat(value);
 					break;
@@ -127,8 +136,28 @@ export function ConvertToTailbreeze(style: Styles, ...tags: string[]): Styles {
 					style.marginTop = Number.parseFloat(value);
 					break;
 
+				case "mb":
+					style.marginBottom = Number.parseFloat(value);
+					break;
+
+				case "ml":
+					style.marginLeft = Number.parseFloat(value);
+					break;
+
+				case "mr":
+					style.marginRight = Number.parseFloat(value);
+					break;
+
 				case "m":
 					style.margin = Number.parseFloat(value);
+					break;
+
+				case "mx":
+					style.marginX = Number.parseFloat(value);
+					break;
+
+				case "my":
+					style.marginY = Number.parseFloat(value);
 					break;
 
 				default:

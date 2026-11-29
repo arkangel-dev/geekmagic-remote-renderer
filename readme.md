@@ -1,4 +1,4 @@
-[![](https://img.shields.io/badge/NPM-1.0.0-green?logo=npm)](https://www.npmjs.com/package/geekmagic-remote-renderer) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react)
+[![](https://img.shields.io/badge/NPM-1.0.1-green?logo=npm)](https://www.npmjs.com/package/geekmagic-remote-renderer) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react)
 
 ![](./.readme-assets/banner-3.png)
 
@@ -12,18 +12,23 @@ Instructions are sent over a websocket connection to the display and state chang
 You can upload the firmware to the ESP12F using two methods. You can either use a CH343 board or use the OTA method described in the [quick install guide.](./docs/quick-install.md)
 
 ## Usage
-The JavaScript package is a Node.js ES module. Install it and dotenv:
+The JavaScript package is a Node.js ES module. For the React example, install
+React alongside the package and dotenv:
 
 ```sh
-npm install geekmagic-remote-renderer dotenv
+npm install geekmagic-remote-renderer react dotenv
+npm install -D @types/react
 ```
 
 For the lower-level WebSocket API, import `GeekMagicRenderer` from
 `geekmagic-remote-renderer/websocket`. The React renderer is available from
 `geekmagic-remote-renderer/react` and requires React 19.2.x as a peer dependency.
 
-For TypeScript, use Node's module resolution (for example, `module: "nodenext"`)
-and enable Node types in `tsconfig.json` (`types: ["node"]`).
+React is a peer dependency; install it and `@types/react` directly in your
+project, including when using pnpm. For TypeScript, use Node's module
+resolution (for example, `module: "nodenext"`), enable Node types
+(`types: ["node"]`), and set `jsx: "react-jsx"` in `tsconfig.json`. Put JSX in
+`.tsx` files.
 
 ```tsx
 import CreateRenderer, { Box, Text, TtfText } from "geekmagic-remote-renderer/react";
