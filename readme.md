@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/Current%20Build-1.0.0-green) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react) 
+[![](https://img.shields.io/badge/NPM-1.0.0-green?logo=npm)](https://www.npmjs.com/package/geekmagic-remote-renderer) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react)
 
 ![](./.readme-assets/banner-3.png)
 
