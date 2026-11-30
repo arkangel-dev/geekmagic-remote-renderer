@@ -63,7 +63,13 @@ export default async function CreateRenderer(props: {
 	host: string;
 	port: number;
 	management_port?: number;
+	renderBatchMs?: number;
 }) {
+	const renderBatchMs = props.renderBatchMs ?? 0;
+	if (!Number.isFinite(renderBatchMs) || renderBatchMs < 0) {
+		throw new RangeError("renderBatchMs must be a non-negative finite number");
+	}
+
 	const container: HostRoot = {
 		id: "true-root",
 		children: [],
@@ -86,13 +92,15 @@ export default async function CreateRenderer(props: {
 		})
 		.Send();
 
+	let renderTimer: ReturnType<typeof setTimeout> | null = null;
 	const root = createRoot(container, () => {
-		// This is needed for making sure that renderer
-		// is available for when commits are triggered via
-		// state updates from the box
-		asyncLocalStorage.run({ renderer }, () =>
-			RenderContent(container, renderer),
-		);
+		if (renderTimer) return;
+		renderTimer = setTimeout(() => {
+			renderTimer = null;
+			asyncLocalStorage.run({ renderer }, () =>
+				RenderContent(container, renderer),
+			);
+		}, renderBatchMs);
 		// console.log(PrintTree(container));
 	});
 
