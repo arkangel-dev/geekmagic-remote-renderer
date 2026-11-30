@@ -1,4 +1,4 @@
-[![](https://img.shields.io/badge/NPM-1.0.1-green?logo=npm)](https://www.npmjs.com/package/geekmagic-remote-renderer) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react)
+[![](https://img.shields.io/badge/NPM-1.0.2-green?logo=npm)](https://www.npmjs.com/package/geekmagic-remote-renderer) ![](https://img.shields.io/badge/React-19.2.18-green?logo=react)
 
 ![](./.readme-assets/banner-3.png)
 

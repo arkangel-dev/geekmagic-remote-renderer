@@ -1,6 +1,6 @@
 {
 	"name": "geekmagic-remote-renderer",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "WebSocket and React renderers for GeekMagic remote-render firmware",
 	"type": "module",
 	"license": "ISC",
