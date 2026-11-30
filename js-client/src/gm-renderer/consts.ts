@@ -40,6 +40,7 @@ const enum RenderingOperationCodes {
 	OP_DRAW_LFS_RGB565 = 0x10,
 	OP_DRAW_GMPANIF1 = 0x11,
 	OP_STOP_GMPANIF1 = 0x12,
+	OP_HARD_RESET = 0x13,
 }
 
 const enum AuxParameterCodes {

@@ -412,6 +412,13 @@ export class GeekMagicRenderer {
 		return this;
 	}
 
+	HardReset(): GeekMagicRenderer {
+		this.operation_buffer.push(
+			Buffer.from([OperationCodes.OP_HARD_RESET, 0]),
+		);
+		return this;
+	}
+
 	/**
 	 * Closes the WebSocket connection if it is open.
 	 * @returns A promise that resolves when the connection is closed.
