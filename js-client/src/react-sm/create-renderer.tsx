@@ -93,7 +93,7 @@ export default async function CreateRenderer(props: {
 		.Send();
 
 	let renderTimer: ReturnType<typeof setTimeout> | null = null;
-	const root = createRoot(container, () => {
+	const scheduleRender = () => {
 		if (renderTimer) return;
 		renderTimer = setTimeout(() => {
 			renderTimer = null;
@@ -101,8 +101,19 @@ export default async function CreateRenderer(props: {
 				RenderContent(container, renderer),
 			);
 		}, renderBatchMs);
-		// console.log(PrintTree(container));
-	});
+	};
+
+	// Render normally
+	const root = createRoot(container, scheduleRender);
+
+	// Mark everything as dirty on reconnect 
+	// and schedule a render
+	renderer.OnReconnect = () => {
+		for (const child of container.children) {
+			if (child.type !== "rawtext") container.dirtyNodes?.add(child);
+		}
+		scheduleRender();
+	};
 
 	const moddedCallback = (element: React.ReactNode) => {
 		asyncLocalStorage.run({ renderer }, () => {

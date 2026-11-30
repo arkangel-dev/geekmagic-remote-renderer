@@ -55,6 +55,10 @@ export class GeekMagicRenderer {
 	private websocket: WebSocket | null = null;
 	private address: string | null = null;
 	private port: number | null = null;
+	private reconnecting = false;
+	private hasConnected = false;
+	private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+	OnReconnect?: () => void;
 	private pinStateChangeCallbacks = new Map<
 		number,
 		Set<(state: boolean) => void>
@@ -424,6 +428,9 @@ export class GeekMagicRenderer {
 	 * @returns A promise that resolves when the connection is closed.
 	 */
 	async CloseConnectionAsync(): Promise<void> {
+		this.reconnecting = false;
+		if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+		this.reconnectTimer = null;
 		if (this.websocket) {
 			await new Promise<void>((resolve, reject) => {
 				this.websocket!.onclose = () => {
@@ -446,20 +453,55 @@ export class GeekMagicRenderer {
 		address: string,
 		port: number,
 	): Promise<GeekMagicRenderer> {
-		this.websocket = new WebSocket(`ws://${address}:${port}`);
-		this.websocket.on("message", (data) => this.onWebsocketResponse(data));
 		this.address = address;
 		this.port = port;
-
-		await new Promise<void>((resolve, reject) => {
-			this.websocket!.onopen = () => {
-				console.log("Connected to GeekMagic server");
-				resolve();
-			};
-			this.websocket!.onerror = (error) => reject(error);
-		});
-
+		await this.openConnection();
 		return this;
+	}
+
+	private openConnection(): Promise<void> {
+		const socket = new WebSocket(`ws://${this.address}:${this.port}`);
+		this.websocket = socket;
+		socket.on("message", (data) => this.onWebsocketResponse(data));
+		return new Promise<void>((resolve, reject) => {
+			let opened = false;
+
+			socket.on("open", () => {
+				opened = true;
+				this.operation_buffer = [];
+				console.log("Connected to GeekMagic server");
+				this.reconnecting = true;
+				if (this.hasConnected) {
+					this.OnReconnect?.();
+				} else {
+					// Hard reset the renderer on first
+					// connection. Resets animations and gpio states
+					this.hasConnected = true;
+					this.HardReset().Send();
+				}
+				resolve();
+			});
+
+			socket.on("error", (error) => {
+				if (!opened) reject(error);
+				else console.error("WebSocket error:", error);
+			});
+
+			socket.on("close", () => {
+				console.log("WebSocket connection closed");
+				if (this.websocket !== socket) return;
+				this.websocket = null;
+				this.operation_buffer = [];
+				if (this.reconnecting) {
+					this.reconnectTimer = setTimeout(() => {
+						this.reconnectTimer = null;
+						void this.openConnection().catch((error: unknown) =>
+							console.error("WebSocket reconnection failed:", error),
+						);
+					}, 1000);
+				}
+			});
+		});
 	}
 
 	/**
@@ -487,12 +529,14 @@ export class GeekMagicRenderer {
 
 	/**
 	 * Sends the current payload to the connected WebSocket server.
-	 * @throws Error if the WebSocket is not connected or not open.
+	 * Drops the payload if the WebSocket is not open.
 	 */
 	Send() {
 		if (!this.websocket || this.websocket.readyState !== WebSocket.OPEN) {
-			this.ConnectAsync(this.address!, this.port!);
-			return;
+			// Drop the current operation buffer if the socket
+			// aint open
+			this.operation_buffer = [];
+			return this;
 		}
 
 		if (this.operation_buffer.length === 0) return this;
