@@ -3,6 +3,8 @@
 #include <rendering/renderer-runtime.h>
 #include <rendering/render-parameter-parsers.h>
 #include <debugging.h>
+#include <callback_manager.h>
+#include <rendering/render-animations.h>
 
 bool RenderContent(
     const uint8_t *data,
@@ -182,6 +184,12 @@ bool RenderContent(
                     parameterCount);
             break;
 
+        case RendererConsts::OP_HARD_RESET:
+            success = true;
+            AnimationRendering::StopAllAnimations();
+            UnregisterAllCallbackPins();
+            break;
+            
         default:
             DebugLog.print(
                 F("RenderContent: unsupported operation: "));

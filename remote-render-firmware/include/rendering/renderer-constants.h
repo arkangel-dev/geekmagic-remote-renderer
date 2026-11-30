@@ -28,7 +28,8 @@ namespace RendererConsts
         OP_CLEAR_GPIO_CALLBACK = 0x0F,
         OP_DRAW_LFS_RGB565 = 0x10,
         OP_DRAW_GMPANIF1 = 0x11,
-        OP_STOP_GMPANIF1 = 0x12
+        OP_STOP_GMPANIF1 = 0x12,
+        OP_HARD_RESET = 0x13
     };
 
     enum ParameterType : uint8_t

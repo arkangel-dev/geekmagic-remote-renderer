@@ -192,8 +192,8 @@ void WebSocketEvent(
   case WStype_CONNECTED:
     DebugLog.print(F("WebSocket client connected: "));
     DebugLog.println(client);
-    UnregisterAllCallbackPins();
-    AnimationRendering::StopAllAnimations();
+    // UnregisterAllCallbackPins();
+    // AnimationRendering::StopAllAnimations();
     break;
 
   case WStype_DISCONNECTED:
