@@ -235,6 +235,15 @@ export function ConvertToTailbreeze(style: Styles, ...tags: string[]): Styles {
 			case "text-wrap":
 				style.textWrap = "wrap";
 				break;
+			case "text-center":
+				style.textAlign = "center";
+				break;
+			case "text-left":
+				style.textAlign = "left";
+				break;
+			case "text-right":
+				style.textAlign = "right";
+				break;
 			case "w-full":
 				style.width = "100%";
 				break;

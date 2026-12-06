@@ -20,6 +20,8 @@ export type Styles = {
 		| "truncate-middle"
 		| "truncate-start";
 
+	textAlign?: "left" | "center" | "right";
+
 	borderRadius?: number;
 
 	/**

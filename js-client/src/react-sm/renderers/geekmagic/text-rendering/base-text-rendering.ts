@@ -1,11 +1,12 @@
 import { TextPositionDatum } from "geekmagic-remote-renderer/websocket/consts.js";
 import {
 	calculateTextSize,
+	calculateTextWidth,
 	calculateWrappedTextSize,
 	wrapTextLines,
 } from "../font-size-calculations.js";
 import type { RenderPrimitiveElementProps } from "../index.js";
-import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextWrap } from "../utils.js";
+import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextAlign, GetTextWrap } from "../utils.js";
 
 export function RenderBasicText(ctx: RenderPrimitiveElementProps) {
 	const { node, style, absoluteLayout, renderer } = ctx;
@@ -65,19 +66,22 @@ export function RenderBasicText(ctx: RenderPrimitiveElementProps) {
 	const fontColor = style?.color ?? GetAncestorTextColor(node)
 
 	for (const [index, line] of lines.entries()) {
+		const x = absoluteLayout.left + (GetTextAlign(node) === "center"
+			? Math.round((absoluteLayout.width - calculateTextWidth(line, vlw)) / 2)
+			: 0);
 		if (node.props.vlw) {
 			renderer.FontText({
 				text: line,
 				fontName: node.props.vlw as string,
 				color: fontColor,
-				x: absoluteLayout.left,
+				x,
 				y: absoluteLayout.top + index * blitSetting.baseBlitSize.height,
 			});
 			continue;
 		}
 		renderer.Text({
 			text: line,
-			x: absoluteLayout.left,
+			x,
 			y: absoluteLayout.top + index * blitSetting.baseBlitSize.height,
 			color: fontColor,
 			fontSize,

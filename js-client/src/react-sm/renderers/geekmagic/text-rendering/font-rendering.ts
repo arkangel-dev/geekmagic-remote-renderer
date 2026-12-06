@@ -2,11 +2,12 @@ import { TextPositionDatum } from "geekmagic-remote-renderer/websocket/consts.js
 import {
 	calculateTextBlitSize,
 	calculateTextSize,
+	calculateTextWidth,
 	calculateWrappedTextSize,
 	wrapTextLines,
 } from "../font-size-calculations.js";
 import type { RenderPrimitiveElementProps } from "../index.js";
-import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextWrap } from "../utils.js";
+import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextAlign, GetTextWrap } from "../utils.js";
 
 export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 	const { node, style, absoluteLayout, renderer } = ctx;
@@ -34,7 +35,8 @@ export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 	const blitSize = canWrap
 		? previousSize
 		: calculateTextBlitSize(previousTextContent, datum, vlw);
-	const maxWidth = Math.max(nextSize.width, blitSize.width);
+	const centered = GetTextAlign(node) === "center";
+	const maxWidth = Math.max(nextSize.width, blitSize.width, centered ? absoluteLayout.width : 0);
 	const maxHeight = Math.max(nextSize.height, blitSize.height);
 
 	renderer.CreateSprite({
@@ -52,7 +54,7 @@ export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 		y:
 			Math.min(previousSize.yOffset, nextSize.yOffset) +
 			(blitSetting.baseBlitSize.top ?? 0),
-		width: Math.max(blitSize.width, nextSize.width),
+		width: maxWidth,
 		height: Math.max(blitSize.height, nextSize.height),
 	});
 	for (const child of textChildren) delete child.previousText;
@@ -68,7 +70,9 @@ export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 			text: line,
 			fontName: node.props.vlw as string,
 			color: style?.color ?? GetAncestorTextColor(node),
-			x: 0,
+			x: centered
+				? Math.round((absoluteLayout.width - calculateTextWidth(line, vlw)) / 2)
+				: 0,
 			y: index * blitSetting.baseBlitSize.height,
 		});
 	}

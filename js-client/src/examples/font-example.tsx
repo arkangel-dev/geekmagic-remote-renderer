@@ -10,9 +10,9 @@ import { useEffect, useMemo, useState } from "react";
 
 function GenericExample() {
 	return (
-		<Box tb="w-[240] h-[240] items-center justify-center text-wrap">
-			<TtfText fontPath={"./example_assets/raw_fonts/Jaro.ttf"} fontSize={32}>
-				How are you doing today?
+		<Box tb="w-[240] h-[240] items-center justify-center text-wrap text-center px-[20]">
+			<TtfText fontPath={"./example_assets/raw_fonts/Jaro.ttf"} fontSize={24}>
+				What fictional universe does the country of Madripoor belong to?
 			</TtfText>
 		</Box>
 	);
