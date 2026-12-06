@@ -476,8 +476,8 @@ export class GeekMagicRenderer {
 				} else {
 					// Hard reset the renderer on first
 					// connection. Resets animations and gpio states
-					this.hasConnected = true;
-					this.HardReset().Send();
+					// this.hasConnected = true;
+					// this.HardReset().Send();
 				}
 				resolve();
 			});

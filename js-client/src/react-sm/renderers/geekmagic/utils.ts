@@ -53,6 +53,15 @@ export function GetAncestorTextColor(node: HostNode): string {
 	return "#fff";
 }
 
+export function GetTextWrap(node: HostNode): Styles["textWrap"] {
+	let current: HostNode | undefined = node;
+	while (current) {
+		if (current.style?.textWrap !== undefined) return current.style.textWrap;
+		current = current.parentNode;
+	}
+	return undefined;
+}
+
 export function CompareLayouts(
 	a: { left: number; top: number; width: number; height: number } | undefined,
 	b: { left: number; top: number; width: number; height: number },

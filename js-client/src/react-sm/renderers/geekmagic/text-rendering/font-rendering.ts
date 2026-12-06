@@ -6,10 +6,10 @@ import {
 	wrapTextLines,
 } from "../font-size-calculations.js";
 import type { RenderPrimitiveElementProps } from "../index.js";
-import { GetAncestorBackgroundColor, GetAncestorTextColor } from "../utils.js";
+import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextWrap } from "../utils.js";
 
 export function RenderFontText(ctx: RenderPrimitiveElementProps) {
-	const { node, style, absoluteLayout, relativeLayout, renderer } = ctx;
+	const { node, style, absoluteLayout, renderer } = ctx;
 	const textChildren = node.children.filter(
 		(child) => child.type === "rawtext",
 	);
@@ -20,13 +20,20 @@ export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 	if (textContent == "") return;
 
 	const datum = TextPositionDatum.TL_DATUM;
-	const canWrap = style?.textWrap === "wrap" || style?.textWrap === "hard";
+	const textWrap = GetTextWrap(node);
+	const canWrap = textWrap === "wrap" || textWrap === "hard";
 	const vlw = node.props.vlw as string;
 	const blitSetting = renderer.GetFontBlitSetting(vlw);
 
-	const previousSize = calculateTextSize(previousTextContent, datum, vlw);
-	const nextSize = calculateTextSize(textContent, datum, vlw);
-	const blitSize = calculateTextBlitSize(previousTextContent, datum, vlw);
+	const previousSize = canWrap
+		? calculateWrappedTextSize(previousTextContent, datum, absoluteLayout.width, vlw)
+		: calculateTextSize(previousTextContent, datum, vlw);
+	const nextSize = canWrap
+		? calculateWrappedTextSize(textContent, datum, absoluteLayout.width, vlw)
+		: calculateTextSize(textContent, datum, vlw);
+	const blitSize = canWrap
+		? previousSize
+		: calculateTextBlitSize(previousTextContent, datum, vlw);
 	const maxWidth = Math.max(nextSize.width, blitSize.width);
 	const maxHeight = Math.max(nextSize.height, blitSize.height);
 
@@ -56,13 +63,13 @@ export function RenderFontText(ctx: RenderPrimitiveElementProps) {
 
 	// The display's built-in text draw doesn't wrap, so send one line per row.
 
-	for (const [_, line] of lines.entries()) {
+	for (const [index, line] of lines.entries()) {
 		renderer.FontText({
 			text: line,
 			fontName: node.props.vlw as string,
 			color: style?.color ?? GetAncestorTextColor(node),
 			x: 0,
-			y: 0,
+			y: index * blitSetting.baseBlitSize.height,
 		});
 	}
 	renderer.ExitSprite();

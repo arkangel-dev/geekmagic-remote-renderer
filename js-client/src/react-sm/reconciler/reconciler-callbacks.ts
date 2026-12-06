@@ -14,6 +14,7 @@ import applyStyles from "../styles.js";
 import type { Styles } from "../styles.js";
 import { TextPositionDatum } from "geekmagic-remote-renderer/websocket/consts.js";
 import { GetRenderer } from "geekmagic-remote-renderer/react/create-renderer.js";
+import { GetTextWrap } from "../renderers/geekmagic/utils.js";
 
 /**
  * ImageBox dimensions come strictly from the width/height props and
@@ -79,6 +80,12 @@ function isTextNode(node: HostNode): boolean {
 	return node.type === "baseText" || node.type === "fontText";
 }
 
+export function invalidateTextMeasurements(node: HostChild): void {
+	if (node.type === "rawtext") return;
+	if (isTextNode(node)) node.yogaNode?.markDirty();
+	for (const child of node.children) invalidateTextMeasurements(child);
+}
+
 /**
  * Updates the yoga node dimensions mbased on the text, its wrapping style
  * fontsize, font family and parent
@@ -90,12 +97,12 @@ export function updateTextMeasure(node: HostNode): void {
 		.filter((child): child is HostRawText => child.type === "rawtext")
 		.map((child) => child.text)
 		.join("");
-	const style = node.style as Styles | undefined;
-	const canWrap = style?.textWrap === "wrap" || style?.textWrap === "hard";
 	const vlw = node.props.vlw as string;
 	node.yogaNode.setMeasureFunc((width, widthMode) => {
 		const renderer = GetRenderer();
 		const blitSetting = renderer.GetFontBlitSetting(vlw);
+		const textWrap = GetTextWrap(node);
+		const canWrap = textWrap === "wrap" || textWrap === "hard";
 
 		// Only wrap once Yoga has resolved an actual width constraint for this node
 		// (from its own width style or the parent's layout); otherwise measure as one line.
@@ -133,6 +140,7 @@ export function AppendChild(parent: HostNode, child: HostChild): void {
 	if (parent.root) child.root = parent.root;
 	else delete child.root;
 	parent.children.push(child);
+	invalidateTextMeasurements(child);
 	if (!isTextNode(parent) && parent.yogaNode && child.yogaNode) {
 		parent.yogaNode.insertChild(
 			child.yogaNode,
@@ -174,6 +182,7 @@ export function InsertBeforeNode(
 	if (parent.root) child.root = parent.root;
 	else delete child.root;
 	parent.children.splice(index, 0, child);
+	invalidateTextMeasurements(child);
 	if (!isTextNode(parent) && parent.yogaNode && child.yogaNode)
 		parent.yogaNode.insertChild(child.yogaNode, index);
 	updateTextMeasure(parent);

@@ -10,6 +10,7 @@ import {
 	AppendChildToContainer,
 	CreateYogaNode,
 	hasStyleChanged,
+	invalidateTextMeasurements,
 	InsertBeforeNode,
 	InsertInContainerBefore,
 	markDirty,
@@ -125,10 +126,14 @@ export const hostConfig: HostConfig = {
 			return;
 		}
 
+		const previousTextWrap = instance.style?.textWrap;
 		instance.yogaNode?.copyStyle(updatedYogaNode);
 		instance.style = newStyles;
 		updatedYogaNode.free();
 		updateTextMeasure(instance);
+		if (previousTextWrap !== instance.style?.textWrap) {
+			for (const child of instance.children) invalidateTextMeasurements(child);
+		}
 		markDirty(instance);
 	},
 	hideInstance(instance) {

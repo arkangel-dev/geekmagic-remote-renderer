@@ -6,7 +6,6 @@ import { LoadFontsAsync } from "../gm-renderer/font-manager.js";
 
 /**
  * A simple React component demonstrating custom font usage.
- * Note: Text wrapping is not supported yet!
  */
 function ReactCustomFontExample() {
 	const randomNumber = () =>

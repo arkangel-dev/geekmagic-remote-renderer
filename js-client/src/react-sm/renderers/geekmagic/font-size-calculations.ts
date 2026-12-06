@@ -20,20 +20,6 @@ function measureLineWidth(line: string, vlw: string): number {
 	return width;
 }
 
-// Trims a line down to whatever fits within maxWidth, character by character,
-// used as a fallback when a single word is wider than the available space.
-function truncateToWidth(line: string, maxWidth: number, vlw: string): string {
-	const renderer = GetRenderer();
-	let width = 0;
-	let result = "";
-	for (const char of line) {
-		width += renderer.GetCharacterWidth(vlw, char);
-		if (width > maxWidth) break;
-		result += char;
-	}
-	return result;
-}
-
 // Splits text into the lines it would occupy when wrapped at word boundaries
 // within `maxWidth`, used to grow a wrapping text node's measured height.
 export function wrapTextLines(
@@ -53,11 +39,24 @@ export function wrapTextLines(
 			} else {
 				current = candidate;
 			}
+			while (measureLineWidth(current, vlw) > maxWidth) {
+				let prefix = "";
+				let prefixWidth = 0;
+				for (const char of current) {
+					const charWidth = GetRenderer().GetCharacterWidth(vlw, char);
+					if (prefix && prefixWidth + charWidth > maxWidth) break;
+					prefix += char;
+					prefixWidth += charWidth;
+				}
+				if (prefix.length === current.length) break;
+				lines.push(prefix);
+				current = current.slice(prefix.length);
+			}
 		}
 		lines.push(current);
 	}
 
-	return lines.map((line) => truncateToWidth(line, maxWidth, vlw));
+	return lines;
 }
 
 // Computes the datum-relative x/y offset for a text block of the given size.

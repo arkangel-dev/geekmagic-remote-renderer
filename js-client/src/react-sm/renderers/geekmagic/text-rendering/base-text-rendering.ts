@@ -5,7 +5,7 @@ import {
 	wrapTextLines,
 } from "../font-size-calculations.js";
 import type { RenderPrimitiveElementProps } from "../index.js";
-import { GetAncestorBackgroundColor, GetAncestorTextColor } from "../utils.js";
+import { GetAncestorBackgroundColor, GetAncestorTextColor, GetTextWrap } from "../utils.js";
 
 export function RenderBasicText(ctx: RenderPrimitiveElementProps) {
 	const { node, style, absoluteLayout, renderer } = ctx;
@@ -23,7 +23,8 @@ export function RenderBasicText(ctx: RenderPrimitiveElementProps) {
 
 	const datum = TextPositionDatum.TL_DATUM;
 	const fontSize = 1;
-	const canWrap = style?.textWrap === "wrap" || style?.textWrap === "hard";
+	const textWrap = GetTextWrap(node);
+	const canWrap = textWrap === "wrap" || textWrap === "hard";
 	const vlw = node.props.vlw as string;
 	const blitSetting = renderer.GetFontBlitSetting(vlw);
     
