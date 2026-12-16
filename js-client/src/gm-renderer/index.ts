@@ -458,7 +458,7 @@ export class GeekMagicRenderer {
 		return this;
 	}
 
-	async PerformPing(): Promise<number> {
+	async PerformPing(options?: { timeout: number }): Promise<number> {
 		if (!this.websocket) throw new Error("WebSocket is not connected");
 		const pingContent = v4().toString();
 
@@ -472,10 +472,10 @@ export class GeekMagicRenderer {
 			]),
 		);
 		const toa = await new Promise<number>((resolve, reject) => {
-			const timeout = setTimeout(() => {
-				this.websocket!.off("message", handler);
+			const timeoutPromise = setTimeout(() => {
+				this.websocket?.off("message", handler);
 				reject(new Error("Ping timeout"));
-			}, 5000);
+			}, options?.timeout ?? 5000);
 
 			const handler = (data: WebSocket.RawData) => {
 				if (typeof data === "string") return;
@@ -493,7 +493,7 @@ export class GeekMagicRenderer {
 					response.messageType === AuxOperationCodes.OP_PONG &&
 					response.text === pingContent
 				) {
-					clearTimeout(timeout);
+					clearTimeout(timeoutPromise);
 					this.websocket!.off("message", handler);
 					resolve(Date.now());
 				}
