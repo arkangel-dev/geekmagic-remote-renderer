@@ -23,6 +23,7 @@ import type {
 	StopAnimationData,
 } from "./types.js";
 import { existsSync, readFile, readFileSync } from "node:fs";
+import { v4 } from "uuid";
 
 interface GeekMagicRendererOptions {
 	management_url?: string;
@@ -417,9 +418,7 @@ export class GeekMagicRenderer {
 	}
 
 	HardReset(): GeekMagicRenderer {
-		this.operation_buffer.push(
-			Buffer.from([OperationCodes.OP_HARD_RESET, 0]),
-		);
+		this.operation_buffer.push(Buffer.from([OperationCodes.OP_HARD_RESET, 0]));
 		return this;
 	}
 
@@ -457,6 +456,52 @@ export class GeekMagicRenderer {
 		this.port = port;
 		await this.openConnection();
 		return this;
+	}
+
+	async PerformPing(options?: { timeout: number }): Promise<number> {
+		if (!this.websocket) throw new Error("WebSocket is not connected");
+		const pingContent = v4().toString();
+
+		const tof = Date.now();
+		this.websocket.send(
+			Buffer.concat([
+				Buffer.from("GMP", "ascii"),
+				this.u16(1),
+				Buffer.from([OperationCodes.OP_PING, 1]),
+				this.paramText(ParameterCodes.PARAM_TEXT, pingContent),
+			]),
+		);
+		const toa = await new Promise<number>((resolve, reject) => {
+			const timeoutPromise = setTimeout(() => {
+				this.websocket?.off("message", handler);
+				reject(new Error("Ping timeout"));
+			}, options?.timeout ?? 5000);
+
+			const handler = (data: WebSocket.RawData) => {
+				if (typeof data === "string") return;
+
+				const payload = Array.isArray(data)
+					? Buffer.concat(data)
+					: Buffer.isBuffer(data)
+						? data
+						: Buffer.from(data);
+
+				const response = parseResponse(payload);
+				if (!response) return;
+
+				if (
+					response.messageType === AuxOperationCodes.OP_PONG &&
+					response.text === pingContent
+				) {
+					clearTimeout(timeoutPromise);
+					this.websocket!.off("message", handler);
+					resolve(Date.now());
+				}
+			};
+
+			this.websocket!.on("message", handler);
+		});
+		return toa - tof;
 	}
 
 	private openConnection(): Promise<void> {

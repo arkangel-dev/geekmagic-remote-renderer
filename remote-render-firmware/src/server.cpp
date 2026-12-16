@@ -202,7 +202,7 @@ void WebSocketEvent(
     break;
 
   case WStype_BIN:
-    DebugLog.print(F("Heap before RenderContent: "));
+    // DebugLog.print(F("Heap before RenderContent: "));
     DebugLog.println(ESP.getFreeHeap());
     if (!RenderContent(payload, length))
     {
@@ -214,8 +214,8 @@ void WebSocketEvent(
 
       return;
     }
-    DebugLog.print(F("Heap after RenderContent: "));
-    DebugLog.println(ESP.getFreeHeap());
+    // DebugLog.print(F("Heap after RenderContent: "));
+    // DebugLog.println(ESP.getFreeHeap());
     webSocket.sendTXT(client, "OK");
     break;
 

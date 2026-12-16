@@ -74,7 +74,9 @@ export function useIsAssetLoading() {
 	return context.isAssetLoading;
 }
 
-export function useRequestFont(): (settings: FontImportSettings) => Promise<void> {
+export function useRequestFont(): (
+	settings: FontImportSettings,
+) => Promise<void> {
 	const context = useContext(geekMagicContext);
 	if (!context)
 		throw new Error(
@@ -251,4 +253,28 @@ export function useLockState() {
 	}, []);
 
 	return locked;
+}
+
+export function useConnectedState(options?: {
+	pingTimeout?: number;
+	refreshInterval?: number;
+}) {
+	const renderer = useRenderer();
+	const [connected, setConnected] = useState<boolean>(false);
+
+	useEffect(() => {
+		const timer = setInterval(async () => {
+			try {
+				const r = await renderer.PerformPing({
+					timeout: options?.pingTimeout ?? 5000,
+				});
+				setConnected(true);
+			} catch {
+				setConnected(false);
+			}
+		}, options?.refreshInterval ?? 1000);
+		return () => clearInterval(timer);
+	});
+
+	return connected;
 }

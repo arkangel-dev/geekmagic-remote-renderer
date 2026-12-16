@@ -18,6 +18,7 @@ import {
 	LoadFontsAsync,
 	type FontImportSettings,
 } from "geekmagic-remote-renderer/websocket/font-manager.js";
+import { useConnectedState } from "./hooks.js";
 
 interface AsyncLocalStorageType {
 	renderer: GeekMagicRenderer;
@@ -106,7 +107,7 @@ export default async function CreateRenderer(props: {
 	// Render normally
 	const root = createRoot(container, scheduleRender);
 
-	// Mark everything as dirty on reconnect 
+	// Mark everything as dirty on reconnect
 	// and schedule a render
 	renderer.OnReconnect = () => {
 		for (const child of container.children) {
@@ -222,7 +223,21 @@ function StateInjector(props: {
 				miscCache,
 			}}
 		>
-			{props.children}
+			<OnDisconnectWrapper>{props.children}</OnDisconnectWrapper>
 		</geekMagicContext.Provider>
 	);
+}
+
+/**
+ * Just a little wrapper to hide children when disconnected. This will
+ * force the content to be redrawn when the connection is restored.
+ */
+function OnDisconnectWrapper(props: { children: React.ReactNode }) {
+	const connectionState = useConnectedState({
+		pingTimeout: 3000,
+		refreshInterval: 1500,
+	});
+	if (!connectionState) return null;
+
+	return <>{props.children}</>;
 }

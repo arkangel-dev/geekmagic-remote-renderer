@@ -7,6 +7,8 @@
 #include <LittleFS.h>
 #include <TJpg_Decoder.h>
 #include "../callback_manager.h"
+#include <server.h>
+#include <server-opcodes.h>
 
 namespace
 {
@@ -816,6 +818,39 @@ namespace RenderParameterParsers
         }
 
         AnimationRendering::StopAnimation((uint8_t)animationIdParam.value);
+        return true;
+    }
+
+    // TODO: Chore: Move this out of rendering parsers. its not a renderering instruction
+    bool HandlePing(const uint8_t *data, size_t length, uint8_t parameterCount)
+    {
+        RenderUtilities::ParameterArray params;
+        if (!ReadParams(data, length, parameterCount, params))
+        {
+            DebugLog.println(F("HandlePing: Failed to read parameters."));
+            return false;
+        }
+
+        char textValue[128];
+        auto &text = params[RendererConsts::PARAM_TEXT];
+        if (!text.present || text.length == 0 || text.length > 128)
+        {
+            DebugLog.println(F("HandlePing: Missing or invalid text parameter."));
+            return false;
+        }
+        memcpy(textValue, text.data, text.length);
+        textValue[text.length] = '\0';
+
+        WebsocketMessageLine messageLines[] = {
+            {ServerClientConsts::PARAM_TEXT,
+             (uint8_t *)textValue,
+             text.length}};
+
+        SendWebsocketMessage(
+            ServerClientConsts::OP_PONG,
+            messageLines,
+            sizeof(messageLines) / sizeof(messageLines[0]));
+
         return true;
     }
 }
