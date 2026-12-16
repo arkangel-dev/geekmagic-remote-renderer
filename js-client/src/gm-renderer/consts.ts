@@ -41,15 +41,18 @@ const enum RenderingOperationCodes {
 	OP_DRAW_GMPANIF1 = 0x11,
 	OP_STOP_GMPANIF1 = 0x12,
 	OP_HARD_RESET = 0x13,
+	OP_PING = 0x14,
 }
 
 const enum AuxParameterCodes {
 	PARAM_PIN_ID = 0x01,
 	PARAM_PIN_STATE = 0x02,
+	PARAM_TEXT = 0x03,
 }
 
 const enum AuxOperationCodes {
 	OP_PIN_STATE_CHANGE = 0x01,
+	OP_PONG = 0x02
 }
 
 const enum TextPositionDatum {

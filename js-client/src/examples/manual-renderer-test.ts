@@ -2,8 +2,7 @@ import { GeekMagicRenderer } from "geekmagic-remote-renderer/websocket/index.js"
 import { config } from "dotenv";
 
 async function main() {
-
-	config()
+	config();
 	const displayAddress = process.env.DISPLAY_ADDRESS as string;
 
 	const renderer = new GeekMagicRenderer({
@@ -12,22 +11,31 @@ async function main() {
 	// Upload assets to the GeekMagic server before connecting
 	// Im doing it this way because I want the rendering to be an non async
 	// operation so I can hook it up to a custom react renderer
-	await renderer.WipeAssetsAsync();
-	const assets_response = await renderer.ListAssetsAsync();
-	const assets = assets_response.map((x) => x.name);
-	if (!assets.includes("tag-1.jpg"))
-		await renderer.UploadAssetAsync("example_assets/tag-1.jpg");
-	if (!assets.includes("tag-2.jpg"))
-		await renderer.UploadAssetAsync("example_assets/tag-2.jpg");
-	if (!assets.includes("tag-3.jpg"))
-		await renderer.UploadAssetAsync("example_assets/tag-3.jpg");
-	if (!assets.includes("SankofaDisplay-Regular50.vlw"))
-		await renderer.UploadAssetAsync(
-			"example_assets/SankofaDisplay-Regular50.vlw",
-		);
+	// await renderer.WipeAssetsAsync();
+	// const assets_response = await renderer.ListAssetsAsync();
+	// const assets = assets_response.map((x) => x.name);
+	// if (!assets.includes("tag-1.jpg"))
+	// 	await renderer.UploadAssetAsync("example_assets/tag-1.jpg");
+	// if (!assets.includes("tag-2.jpg"))
+	// 	await renderer.UploadAssetAsync("example_assets/tag-2.jpg");
+	// if (!assets.includes("tag-3.jpg"))
+	// 	await renderer.UploadAssetAsync("example_assets/tag-3.jpg");
+	// if (!assets.includes("SankofaDisplay-Regular50.vlw"))
+	// 	await renderer.UploadAssetAsync(
+	// 		"example_assets/SankofaDisplay-Regular50.vlw",
+	// 	);
 
 	// Connect to the websocket
 	await renderer.ConnectAsync(displayAddress, 81);
+
+	while (true) {
+		const responseTime = await renderer.PerformPing();
+		console.log(`Ping response time: ${responseTime} ms`);
+
+		await new Promise((resolve) => setTimeout(resolve, 1000));
+	}
+
+	return;
 
 	// Start the rendering operations!
 	renderer
@@ -123,6 +131,7 @@ async function main() {
 	// Then send it off!
 	renderer.Send();
 	console.log("Done...");
+
 	await renderer.CloseConnectionAsync();
 }
 

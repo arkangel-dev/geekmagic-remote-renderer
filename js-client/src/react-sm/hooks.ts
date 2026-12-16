@@ -252,3 +252,6 @@ export function useLockState() {
 
 	return locked;
 }
+
+export function useConnectedState() {
+}

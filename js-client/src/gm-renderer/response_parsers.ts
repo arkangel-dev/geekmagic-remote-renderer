@@ -1,6 +1,7 @@
 import { AuxOperationCodes, AuxParameterCodes } from "./consts.js";
 import type {
 	PinStateChangeResponseDto,
+	PongResponseDto,
 	ResponseDtoType,
 } from "./response_dto.js";
 
@@ -10,7 +11,8 @@ export function parseResponse(data: Buffer): ResponseDtoType | null {
 		data[0] !== 0x47 ||
 		data[1] !== 0x4d ||
 		data[2] !== 0x50
-	) // Check if the first 3 bytes is GMP
+	)
+		// Check if the first 3 bytes is GMP
 		return null;
 
 	const messageType = data[3]!;
@@ -49,6 +51,16 @@ export function parseResponse(data: Buffer): ResponseDtoType | null {
 				messageType: AuxOperationCodes.OP_PIN_STATE_CHANGE,
 				pin: pinData[0]!,
 				state: stateData[0] === 1,
+			};
+			return response;
+		}
+		case AuxOperationCodes.OP_PONG: {
+			const textData = parameters.get(AuxParameterCodes.PARAM_TEXT);
+			if (parameters.size !== 1 || !textData) return null;
+
+			const response: PongResponseDto = {
+				messageType: AuxOperationCodes.OP_PONG,
+				text: textData.toString(),
 			};
 			return response;
 		}

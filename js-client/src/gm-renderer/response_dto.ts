@@ -5,8 +5,14 @@ export interface ResponseDtoBase {
 }
 
 export interface PinStateChangeResponseDto extends ResponseDtoBase {
+	messageType: AuxOperationCodes.OP_PIN_STATE_CHANGE;
 	pin: number;
 	state: boolean;
 }
 
-export type ResponseDtoType = PinStateChangeResponseDto;
+export interface PongResponseDto extends ResponseDtoBase {
+	messageType: AuxOperationCodes.OP_PONG;
+	text: string;
+}
+
+export type ResponseDtoType = PinStateChangeResponseDto | PongResponseDto;

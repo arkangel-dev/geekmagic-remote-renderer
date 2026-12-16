@@ -28,4 +28,5 @@ namespace RenderParameterParsers
     bool HandleDrawLFSRGB565(const uint8_t *data, size_t length, uint8_t parameterCount);
     bool HandleDrawGMPANIF1(const uint8_t *data, size_t length, uint8_t parameterCount);
     bool HandleStopGMPANIF1(const uint8_t *data, size_t length, uint8_t parameterCount);
+    bool HandlePing(const uint8_t *data, size_t length, uint8_t parameterCount);
 }

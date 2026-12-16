@@ -11,12 +11,18 @@ bool RenderContent(
     size_t length)
 {
     if (length < 5)
+    {
+        DebugLog.println(F("RenderContent: Packet too short."));
         return false;
+    }
 
     if (data[0] != 'G' ||
         data[1] != 'M' ||
         data[2] != 'P')
+    {
+        DebugLog.println(F("RenderContent: Invalid packet header."));
         return false;
+    }
 
     size_t offset = 3;
     uint16_t operationCount =
@@ -30,7 +36,10 @@ bool RenderContent(
          ++operation)
     {
         if (offset + 2 > length)
+        {
+            DebugLog.println(F("RenderContent: Packet too short for operation header."));
             return false;
+        }
 
         uint8_t opType = data[offset++];
         uint8_t parameterCount = data[offset++];
@@ -189,7 +198,14 @@ bool RenderContent(
             AnimationRendering::StopAllAnimations();
             UnregisterAllCallbackPins();
             break;
-            
+
+        case RendererConsts::OP_PING:
+            success = RenderParameterParsers::HandlePing(
+                data + operationStart,
+                length - operationStart,
+                parameterCount);
+            break;
+
         default:
             DebugLog.print(
                 F("RenderContent: unsupported operation: "));
@@ -205,7 +221,10 @@ bool RenderContent(
              ++parameter)
         {
             if (offset + 3 > length)
+            {
+                DebugLog.println(F("RenderContent: Packet too short for parameter header."));
                 return false;
+            }
 
             uint16_t valueLength =
                 (uint16_t)data[offset + 1] |
@@ -214,13 +233,19 @@ bool RenderContent(
             offset += 3;
 
             if (offset + valueLength > length)
+            {
+                DebugLog.println(F("RenderContent: Packet too short for parameter value."));
                 return false;
+            }
 
             offset += valueLength;
         }
     }
 
     if (offset != length)
+    {
+        DebugLog.println(F("RenderContent: Packet length mismatch."));
         return false;
+    }
     return true;
 }
