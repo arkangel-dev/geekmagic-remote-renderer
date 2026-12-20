@@ -1,0 +1,202 @@
+<html>
+	<head>
+		<link rel="stylesheet" href="styles.css" />
+		<script src=" https://cdn.jsdelivr.net/npm/lodash@4.18.1/lodash.min.js "></script>
+		<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+	</head>
+	<body>
+		<div class="section-card">
+			<h2>General</h2>
+
+			<div class="label-container">
+				<label>Brightness:</label>
+				<input
+					type="range"
+					id="brightness"
+					min="0"
+					max="1024"
+					value="50"
+					step="1"
+				/>
+			</div>
+		</div>
+
+		<div class="section-card">
+			<h2>Wifi Networks</h2>
+
+			<div id="wifi-state-box">
+				<!-- <div>Loading...</div> -->
+
+				<div class="label-container">
+					<label>Saved Networks</label>
+					<div id="saved-networks-list" class="sublist">
+						<!-- <div class="sublist-item">
+							<div>
+								<h1>HomeNetwork</h1>
+								<h2>30db</h2>
+							</div>
+							<button>Delete</button>
+						</div> -->
+					</div>
+				</div>
+
+				<div class="label-container">
+					<div>
+						<label>Available Networks</label>
+					</div>
+					<div id="available-networks-list" class="sublist">
+						<!-- <div class="sublist-item">
+							<div>
+								<h1>Arknet</h1>
+								<h2>25db</h2>
+							</div>
+							<button>Connect</button>
+						</div> -->
+					</div>
+
+					<button id="refresh-wifi">Refresh</button>
+				</div>
+			</div>
+		</div>
+		<dialog id="password-prompt-dialog">
+			<input
+				type="password"
+				id="wifi-password"
+				placeholder="Enter WiFi password"
+			/>
+			<button onclick="connectToWifi()">Submit</button>
+			<button commandfor="password-prompt-dialog" command="close">Close</button>
+		</dialog>
+		<div class="section-card">
+			<button>Delete Flash</button>
+			<button onclick="rebootDevice()">Reboot</button>
+		</div>
+
+		<div class="section-card">
+			<textarea
+				id="device-logs"
+				placeholder="Device logs will appear here..."
+				rows="10"
+				cols="50"
+			></textarea>
+		</div>
+
+		<script>
+			// const baseUrl = "http://192.168.100.18";
+			const baseUrl = window.location.origin;
+
+			window.addEventListener("load", () => {
+				brightness = document.getElementById("brightness");
+				const setBrightness = _.debounce(
+					(event) => {
+						console.log(`Setting brightness to ${event.target.value}`);
+						fetch(`${baseUrl}/api/display/brightness`, {
+							method: "POST",
+							headers: {
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify({ brightness: 1024 - event.target.value }),
+						});
+					},
+					[(wait = 100)],
+					[(options = {})],
+				);
+				brightness.addEventListener("input", (event) => setBrightness(event));
+
+				const refreshWifiButton = document.getElementById("refresh-wifi");
+				refreshWifiButton.addEventListener("click", async () => {
+					try {
+						refreshWifiButton.setAttribute("disabled", true);
+						console.log("Refreshing WiFi networks...");
+						const response = await fetch(`${baseUrl}/api/wifi-routes`);
+						const availableNetworks = await response.json();
+
+						const availableNetworksList = document.getElementById(
+							"available-networks-list",
+						);
+						availableNetworksList.innerHTML = "";
+						availableNetworks.networks.forEach((network) => {
+							const networkItem = document.createElement("div");
+							networkItem.className = "sublist-item";
+							networkItem.innerHTML = `
+			                         <div>
+			                             <h1>${DOMPurify.sanitize(network.ssid)}</h1>
+			                             <h2>${network.strength}db | ${network.bssid} | ${network.is_secured ? "Secured" : "Unsecure"}</h2>
+			                         </div>
+			                         <button
+									 	onclick="askForPassword('${network.ssid}')"
+									 >Connect</button>
+			                     `;
+							availableNetworksList.appendChild(networkItem);
+						});
+					} catch {
+					} finally {
+						refreshWifiButton.removeAttribute("disabled");
+					}
+				});
+			});
+
+			function askForPassword(ssid) {
+				window.currentNetwork = ssid;
+				document.getElementById("password-prompt-dialog").showModal();
+			}
+
+			function connectToWifi() {
+				const password = document.getElementById("wifi-password").value;
+				fetch(`${baseUrl}/api/networks`, {
+					method: "PUT",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({ ssid: window.currentNetwork, password }),
+				});
+				document.getElementById("password-prompt-dialog").close();
+			}
+
+			async function refreshSavedNetworksAsync() {
+				let networks = await fetch(`${baseUrl}/api/networks`);
+				networks = await networks.json();
+				const savedNetworksList = document.getElementById(
+					"saved-networks-list",
+				);
+				savedNetworksList.innerHTML = "";
+				(networks.networks || []).forEach((network) => {
+					const networkItem = document.createElement("div");
+					networkItem.className = "sublist-item";
+					networkItem.innerHTML = `
+						<div>
+							<h1>${DOMPurify.sanitize(network.ssid)}</h1>
+						</div>
+						<button onclick="deleteSavedNetwork('${network.ssid}')">Delete</button>
+					`;
+					savedNetworksList.appendChild(networkItem);
+				});
+			}
+
+			refreshSavedNetworksAsync();
+
+			function deleteSavedNetwork(ssid) {
+				confirm(`Are you sure you want to delete the network "${ssid}"?`) &&
+					fetch(`${baseUrl}/api/networks`, {
+						method: "DELETE",
+						body: JSON.stringify({ ssid }),
+					}).then(() => refreshSavedNetworksAsync());
+			}
+
+			function rebootDevice() {
+				confirm("Are you sure you want to reboot the device?") &&
+					fetch(`${baseUrl}/api/device/reboot`, {
+						method: "POST",
+					});
+			}
+
+
+			setInterval(async () => {
+				const logs = await fetch(`${baseUrl}/api/debug/get-logs`);
+				const logsText = await logs.json();
+
+				document.getElementById("device-logs").value = logsText.logs;
+			}, 5000);
+		</script>
+	</body>
+</html>

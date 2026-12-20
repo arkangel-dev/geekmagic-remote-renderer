@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+body {
+	font-family: "Fira Sans", sans-serif;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	background-color: #161616;
+	color: #ffffff;
+}
+
+:root {
+	--background-color: #161616;
+	--text-color: #ffffff;
+	--card-background-color: #1e1e1e;
+	--border-color: #333;
+	--muted-foreground-color: #888;
+}
+
+.section-card {
+	background-color: var(--card-background-color);
+	padding: 16px;
+	border-radius: 8px;
+	min-width: 30rem;
+	border: 1px solid var(--border-color);
+}
+
+.sublist-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+}
+
+.sublist-item h1 {
+	font-size: 1rem;
+	margin: 0;
+}
+
+.sublist-item h2 {
+	font-size: 0.8rem;
+	font-weight: 400;
+	margin: 0;
+	color: var(--text-color);
+}
+
+button {
+	background-color: var(--card-background-color);
+	color: var(--text-color);
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	padding: 8px 16px;
+	cursor: pointer;
+}
+
+button:hover {
+	background-color: var(--border-color);
+}
+
+button:disabled {
+	background-color: var(--border-color);
+	cursor: not-allowed;
+}
+
+.label-container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin-bottom: 20px;
+}
+
+.label-container label {
+	font-weight: 400;
+	font-size: 0.9rem;
+	color: var(--muted-foreground-color);
+}
+
+hr {
+	border: 1px solid var(--border-color);
+	margin: 8px 0;
+}
+
+.available-wifi-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-right: 9px;
+}
+
+.sublist {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+#device-logs {
+	width: 100%;
+	background-color: var(--card-background-color);
+	color: var(--text-color);
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	padding: 8px;
+}

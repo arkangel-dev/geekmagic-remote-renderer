@@ -8,8 +8,6 @@
 #include <wifi.h>
 #include <server.h>
 
-
-
 void HandleGetAvailableConnections(ESP8266WebServer &server)
 {
   JsonDocument doc;
@@ -154,6 +152,15 @@ void HandleGetNetworks(ESP8266WebServer &server)
   {
     server.send(200, "application/json", "{\"networks\":[]}");
     return;
+  }
+
+  for (size_t i = 0; i < networks.size(); i++)
+  {
+    JsonObject network = networks[i].as<JsonObject>();
+    if (network)
+    {
+      network.remove("password");
+    }
   }
 
   String response;
